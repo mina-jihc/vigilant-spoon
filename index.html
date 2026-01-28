@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roman</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        gap: 10px;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(1, 1, 78);
+        gap: 10px;
+        width: 300px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .convert {
+        background-color: rgb(255, 170, 0);
+        padding: 7px;
+        width: 100%;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .result {
+        background-color: rgb(1, 1, 78);
+        width: 320px;
+        height: 30px;
+        color: white;
+        font-size: large;
+      }
+      .jaz {
+        width: 220px;
+        background-color: rgb(1, 1, 54);
+        color: white;
+        height: 30px;
+        margin-top: 5px;
+        font-size: large;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 style="color: white">ROMAN NUMERAL<br />CONVERTER</h1>
+      <div class="center">
+        <strong style="color: white; font-family: sans-serif; font-weight: 600"
+          >Enter a Number:</strong
+        >
+        <input type="number" class="jaz" />
+        <button class="convert">Convert</button>
+      </div>
+    </div>
+    <input readonly class="result"/>
+    <script>
+      const convert = document.querySelector(".convert");
+      const jaz = document.querySelector(".jaz");
+      const result = document.querySelector(".result");
+
+      const numbers = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+      const romans = [
+        "M",
+        "CM",
+        "D",
+        "CD",
+        "C",
+        "XC",
+        "L",
+        "XL",
+        "X",
+        "IX",
+        "V",
+        "IV",
+        "I",
+      ];
+
+      convert.addEventListener("click", function () {
+        let number = Number(jaz.value);
+        let roman = "";
+
+        for (let i = 0; i < numbers.length; i++) {
+          while (number >= numbers[i]) {
+            roman += romans[i];
+            number -= numbers[i];
+          }
+        }
+        result.value = roman;
+      });
+    </script>
+  </body>
+</html>
